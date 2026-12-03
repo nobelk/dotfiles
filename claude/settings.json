@@ -1,9 +1,5 @@
 {
-  "env": {
-    "CLAUDE_CODE_NO_MODEL_FALLBACK": "1"
-  },
   "permissions": {
-    "defaultMode": "auto",
     "deny": [
       "Read(//**/.env)",
       "Read(//**/.env.local)",
@@ -26,60 +22,106 @@
       "CronDelete",
       "CronList",
       "RemoteTrigger",
-      "PushNotification"
+      "PushNotification",
+      "ReportFindings",
+      "ScheduleWakeup"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "opus",
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": {
+    "loop": "off",
+    "schedule": "off"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/home/nobelk/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   },
-  "model": "claude-fable-5[1m]",
-  "availableModels": [
-    "opus",
-    "fable"
-  ],
+  "disableRemoteControl": true,
+  "disableWorkflows": true,
+  "enableArtifact": false,
   "statusLine": {
     "type": "command",
-    "command": "sh /Users/nobelk/.claude/statusline-command.sh"
+    "command": "~/.claude/statusline.sh"
   },
   "enabledPlugins": {
-    "pyright-lsp@claude-plugins-official": false,
-    "code-review@claude-plugins-official": true,
-    "code-simplifier@claude-plugins-official": false,
-    "security-guidance@claude-plugins-official": true,
-    "pr-review-toolkit@claude-plugins-official": true,
-    "claude-code-setup@claude-plugins-official": false,
+    "codex@openai-codex": true,
+    "mattpocock-skills@claude-plugins-official": true,
+    "sentry@claude-plugins-official": true,
+    "egm@egm": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "data@synced": false,
+    "design@synced": false,
+    "enterprise-search@synced": false,
+    "engineering@synced": false,
     "gopls-lsp@claude-plugins-official": true,
-    "csharp-lsp@claude-plugins-official": false,
-    "clangd-lsp@claude-plugins-official": false,
-    "explanatory-output-style@claude-plugins-official": true,
-    "qmd@qmd": false,
-    "context7@claude-plugins-official": true,
-    "codex@openai-codex": true
+    "pyright-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
-    "qmd": {
-      "source": {
-        "source": "github",
-        "repo": "tobi/qmd"
-      }
-    },
     "openai-codex": {
       "source": {
         "source": "github",
         "repo": "openai/codex-plugin-cc"
       }
+    },
+    "egm": {
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model"
+      }
     }
   },
-  "effortLevel": "high",
-  "disableWorkflows": true,
-  "enableArtifact": false,
-  "disableRemoteControl": true,
-  "theme": "dark-ansi",
-  "editorMode": "vim",
-  "switchModelsOnFlag": false,
+  "effortLevel": "xhigh",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
+  "tui": "fullscreen",
+  "autoMemoryEnabled": false,
+  "theme": "dark",
+  "outputStyle": "Concise",
   "agentPushNotifEnabled": false,
-  "skipAutoPermissionPrompt": true,
-  "skillOverrides": {
-    "jira-planner": "off",
-    "sentry-cli": "off",
-    "loop": "off",
-    "schedule": "off"
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public — repo has no remotes configured, cannot determine further",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: unknown — origin/HEAD unset, no remotes configured, not queryable via gh",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo (this working directory) only — no remotes are configured, so there is no verified remote scope",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar; note this working tree contains specs-APP-*/.env.example files and egress/rejection-taxonomy ADR docs — treat associated non-example env/config files as sensitive if present",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: /home/nobelk/sources/site-manager-v2-worktrees (this working directory) — no git remotes are configured for this checkout, so no remote scope can be verified; treat this tree as an untracked/local worktree only",
+      "**Org-specific CLIs**: None configured"
+    ]
   }
 }
