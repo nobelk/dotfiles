@@ -41,7 +41,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash '/home/nobelk/.claude/hooks/herdr-agent-state.sh' session",
+            "command": "bash \"$HOME/.claude/hooks/herdr-agent-state.sh\" session",
             "timeout": 10
           }
         ]
@@ -58,15 +58,16 @@
   "enabledPlugins": {
     "codex@openai-codex": true,
     "mattpocock-skills@claude-plugins-official": true,
-    "sentry@claude-plugins-official": true,
-    "egm@egm": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "data@synced": false,
     "design@synced": false,
     "enterprise-search@synced": false,
     "engineering@synced": false,
-    "gopls-lsp@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": true
+    "gopls-lsp@claude-plugins-official": false,
+    "pyright-lsp@claude-plugins-official": true,
+    "gopls-lsp@local-plugins": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "figma@synced": false
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
@@ -80,8 +81,15 @@
         "source": "github",
         "repo": "google/elephant-goldfish-model"
       }
+    },
+    "local-plugins": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/nobelk/.claude/local-plugins"
+      }
     }
   },
+  "outputStyle": "STE",
   "effortLevel": "xhigh",
   "modelSettings": {
     "claude-opus-5-5": {
@@ -94,7 +102,6 @@
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "theme": "dark",
-  "outputStyle": "Concise",
   "agentPushNotifEnabled": false,
   "autoMode": {
     "environment": [

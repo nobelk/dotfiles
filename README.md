@@ -25,6 +25,8 @@ dotfiles/
 │   ├── skills/             # personal skills (synced/ is managed by claude.ai)
 │   └── .claude/
 │       └── settings.local.json
+├── scripts/                # Standalone utilities
+│   └── clean-disk.sh       # macOS disk cleanup (trash, old worktrees, Go/Docker/brew/pkg caches); run with --dry-run first
 ├── sublime/                # Sublime Text editor configuration
 │   ├── Preferences.sublime-settings
 │   ├── python.sublime-project
